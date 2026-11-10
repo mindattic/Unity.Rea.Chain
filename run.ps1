@@ -33,16 +33,16 @@
     C:\Apps\Unity.Rea.Chain without calling this script, deploying first if none is there).
 
 .EXAMPLE
-    powershell -ExecutionPolicy Bypass -File tools\run.ps1
-    powershell -ExecutionPolicy Bypass -File tools\run.ps1 -Launch
-    powershell -ExecutionPolicy Bypass -File tools\run.ps1 -Force -Launch
+    powershell -ExecutionPolicy Bypass -File run.ps1
+    powershell -ExecutionPolicy Bypass -File run.ps1 -Launch
+    powershell -ExecutionPolicy Bypass -File run.ps1 -Force -Launch
 #>
 param([switch]$Launch, [switch]$Force)
 
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 
-$repoDir   = Split-Path $PSScriptRoot   # tools\ -> Unity.Rea.Chain\
+$repoDir   = $PSScriptRoot
 $out       = 'C:\Apps\Unity.Rea.Chain'
 $exeName   = 'Unity.Rea.Chain.exe'
 $buildDir  = Join-Path $repoDir 'Builds\Windows'
@@ -128,7 +128,7 @@ if (Test-Path $buildDir) {
 # ── Build ────────────────────────────────────────────────────────────────────
 Write-Host ''
 Write-Host '  Building (tools\build.ps1: scene, project settings, Windows player)...' -ForegroundColor Cyan
-& (Join-Path $PSScriptRoot 'build.ps1')
+& (Join-Path $PSScriptRoot 'tools\build.ps1')
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build failed (exit $LASTEXITCODE). See Logs\build-scene.log / build-settings.log / build-player.log." -ForegroundColor Red
     exit $LASTEXITCODE

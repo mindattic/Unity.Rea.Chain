@@ -1,6 +1,6 @@
 using System;
 using System.Collections;
-using MindAttic.Capture.Unity;
+using MindAttic.Media.Capture.Unity;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

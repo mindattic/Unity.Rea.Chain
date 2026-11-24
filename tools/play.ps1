@@ -15,7 +15,7 @@
     Launch with audio (no MINDATTIC_CLI_MUTED, no -muted).
 .PARAMETER Capture
     U.CHN-T62's scripted run: launch the capture-enabled player (Builds/Capture/*.exe, built with
-    tools/unity.ps1 -Method MindAttic.Capture.Unity.Editor.CaptureBuild.BuildWindows) with -demo and
+    tools/unity.ps1 -Method MindAttic.Media.Capture.Unity.Editor.CaptureBuild.BuildWindows) with -demo and
     -capture <mode>, wait for it and return its exit code (non-zero when a shot or the clip failed).
     Still muted unless -Sound. Example: -Capture 'screen 1000' or -Capture video.
 .PARAMETER Headless

@@ -1,5 +1,5 @@
 using System.Collections;
-using MindAttic.Capture.Unity;
+using MindAttic.Media.Capture.Unity;
 using MindAttic.Chain.Core;
 using UnityEngine;
 
@@ -12,7 +12,7 @@ namespace MindAttic.Chain
     /// out before this even exists, DemoBootstrap's own screenshot), fly and swing, grapple and throw, a kill, a
     /// few hits, a heart pickup, a game over fade and its automatic reset, pause, the Tab menu, the scripter
     /// console and the F12 settings screen. With <c>-capture screen</c> or <c>video</c> (parsed by
-    /// MindAttic.Capture, not here) each named stop is also a screenshot, the kill and the hits that follow
+    /// MindAttic.Media.Capture, not here) each named stop is also a screenshot, the kill and the hits that follow
     /// are cut into one short "highlight" clip (<see cref="CaptureUnity.Engine"/>'s own <c>ClipAsync</c>), and
     /// the whole run is taped if requested; without <c>-capture</c> the run still plays, it is just not
     /// recorded. Quits once it is done, as Unity.SpaceGod's CaptureRunner does.
@@ -23,7 +23,7 @@ namespace MindAttic.Chain
 
         // Set by anything that went wrong; the run then quits with exit code 1 so a script can gate on it.
         private static bool _failed;
-        private System.Threading.Tasks.Task<MindAttic.Capture.CaptureResult> _clip;
+        private System.Threading.Tasks.Task<MindAttic.Media.Capture.CaptureResult> _clip;
 
         private IEnumerator Start()
         {
@@ -56,7 +56,7 @@ namespace MindAttic.Chain
                 capturing = CaptureUnity.Engine.Enabled;
                 if (!capturing)
                 {
-                    Debug.LogError("[Unity.Rea.Chain] MindAttic.Capture did not start; the run will not be captured.");
+                    Debug.LogError("[Unity.Rea.Chain] MindAttic.Media.Capture did not start; the run will not be captured.");
                     _failed = true;
                 }
             }

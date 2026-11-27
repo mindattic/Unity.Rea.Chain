@@ -1,0 +1,45 @@
+---
+layer: release
+status: living
+---
+# Unity.Rea.Chain — Release charter
+
+> The one finish line this repo is working toward. Every open ticket in this repo sits under one of the epics
+> below, and every epic is part of the milestone. Work that does not fit is out of scope until this milestone is
+> reached (owner, 2026-11-27, MAT-T319).
+
+## 1. What this is
+A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game* (itself a port of Philip Winston's 2000 *Elastic Trail*): a mouse-steered angel swings a spiked mace on a spring chain against a homing flock (BIBLE).
+
+## 2. The milestone: Unity.Rea.Chain faithful port {#milestone}
+- **Milestone:** MS-58, "Unity.Rea.Chain faithful playable port"
+- **Published means:** Development and Release Windows players at `R:\MindAttic\Apps\Unity.Rea.Chain\{Debug,Release}`
+  (internal; not on a store).
+- **The natural stopping point:** the port is already built; this milestone confirms it as a deployed, playable,
+  bug-fixed Release player that plays as the original did, then stops. Owner rule: resurrect the original
+  faithfully, fix bugs only, never change the gameplay.
+
+## 3. Done when (acceptance checks)
+1. build — `run.ps1 -Redeploy` builds both Windows players clean on main.
+2. exists — `R:\MindAttic\Apps\Unity.Rea.Chain\Release` holds a player that launches.
+3. signoff — the owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset.
+
+## 4. Epics, in priority order
+| Priority | Epic (ticket) | What it delivers | Features |
+|---|---|---|---|
+| 900 | U.CHN-T120 Faithful port | Confirmed bugs fixed, a recorded Release play-through | U.CHN-T121 Port bug fixes (990), U.CHN-T122 Release play-through (980) |
+| 800 | U.CHN-T123 Windows release | Players deployed on R:, owner sign-off | U.CHN-T124 Players on R: (890), U.CHN-T125 Owner sign-off (880) |
+
+## 5. Out of scope (not before this milestone)
+- Any change or improvement to gameplay, controls feel or content: the owner rule is resurrect the original faithfully and fix bugs only.
+- Data-option spikes (day cycle, arena fit, hang-back, chain wall bounce): they stay data options, off by default, no further work.
+- Mobile, console or store builds.
+
+## 6. Current verified state
+- Every row of RECONSTRUCTION is **ported**; nothing missing or partial, and a capture-enabled scripted play-through covers the whole path (docs/demo).
+- Exhaustive bughunt U.CHN-T111 landed (a63fae1, 4c9498f).
+- The shared run menu deploys to R: (da7336d, MAT-T311); nothing is under R:\MindAttic\Apps yet, and the old C:\Apps\Unity.Chain and C:\Apps\Unity.Rea.Chain players still exist.
+
+## 7. Decision record
+- 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 7/9 voters answered, all Approve; no dissent (the rest had no provider key).
+- Triage: 3 open -> done 0, duplicate 0, wont-do 0, kept 3 (U.CHN-T115 bughunt reworded to a bounded task); new tasks 2 (Release play-through, owner sign-off).

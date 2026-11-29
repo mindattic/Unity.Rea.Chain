@@ -1,0 +1,62 @@
+{
+  "$schema": "https://raw.githubusercontent.com/mindattic/MindAttic.Agency/main/shared/brochure/brochure.schema.json",
+  "name": "Chain",
+  "kind": "game",
+  "tagline": "Fly an angel. Swing a mace on a spring chain. Whip the flock.",
+  "summary": "A Unity 6 rebuild of the 2005 VB.NET and DirectX 9 Chain Game: steer an angel with the mouse while a spiked mace swings behind it on a physics chain, knocking down, grabbing and throwing a homing flock of enemies.",
+  "pitchTitle": "A flail you steer with your wrist",
+  "pitch": [
+    "Move the mouse and the angel flies. Behind it hangs a chain ending in a spiked mace, simulated link by link as springs with drag and gravity, so it lags, swings and whips exactly the way a real flail would. Circle the mouse and the mace winds up; snap it and the mace cracks into whatever is in the way.",
+    "Fourteen enemies home in on you. A hit knocks one back and scores. Hold the left button and the mace grabs instead, and letting go hurls the captured enemy into the rest of the flock. Every touch costs one of your 30 HP, a heart drifts down for +10, and at zero the light fades and a new round starts by itself.",
+    "The game descends from Philip Winston's 2000 Elastic Trail script, a mouse-follow chain of spring-linked dots, turned into a game in 2005. This rebuild ports every behaviour of that game to modern Unity, fixes its bugs, and records anything it deliberately does differently."
+  ],
+  "audience": [
+    { "title": "Players who like feel-first games", "text": "No menus to learn: the whole game is the weight of a mace on a chain and the motion of your hand." },
+    { "title": "Physics-toy fans", "text": "A spring chain you can lengthen and shorten live, with tuning you can dial while you play." },
+    { "title": "Friends online", "text": "Host or join through the MindAttic multiplayer kit and share one world, each player with their own seat." },
+    { "title": "Unity developers", "text": "A small, complete example of a spring-chain simulation, a command-and-event Core and scenes built entirely in code." }
+  ],
+  "features": [
+    { "title": "A true spring chain", "text": "Every link is simulated as a spring with drag and gravity, so the mace lags, swings and whips; `[` and `]` change the chain's length." },
+    { "title": "Mouse-steered flight", "text": "The angel follows the cursor with a hover bob, facing and flap frames; a gamepad's left stick steers the same way." },
+    { "title": "Grapple and throw", "text": "Hold the left button to grab an enemy with the mace, then let go to throw it into the others." },
+    { "title": "Hits that never tunnel", "text": "Enemies are hit by a swept circle, so even the fastest swing connects with what it passed through." },
+    { "title": "A homing, flocking swarm", "text": "Fourteen enemies seek you, react to knockback and flock together; hearts restore 10 HP." },
+    { "title": "Day and night", "text": "The original's Day, Dusk, Night and Morning tint, now walking through a 24-minute day on a URP 2D light." },
+    { "title": "The original's world", "text": "Its art, sound, music, beach and utopia backdrops, brick room, random loading pictures and HUD, all imported from the 2005 game." },
+    { "title": "Online play beside local play", "text": "Press O for Host, Join by IP or Join by code; clients send commands to the host's world and draw it from snapshots." }
+  ],
+  "stepsTitle": "How a round plays",
+  "steps": [
+    { "title": "Fly", "text": "Move the mouse and the angel follows, dragging the chain and mace behind it." },
+    { "title": "Swing", "text": "Circle to wind the mace up and crack it into the incoming flock." },
+    { "title": "Grab and throw", "text": "Hold the left button to catch an enemy, release to fling it into the others." },
+    { "title": "Survive", "text": "Dodge touches, grab the hearts, and when HP hits zero the round resets on its own." }
+  ],
+  "quickstart": {
+    "title": "Build it from source",
+    "text": "Needs Unity 6000.4.3f1 with the Editor closed. From the repo root, build the Windows player and launch it.",
+    "lang": "powershell",
+    "code": "git clone https://github.com/mindattic/Unity.Rea.Chain.git\ncd Unity.Rea.Chain\n.\\build.bat\n.\\play.bat"
+  },
+  "stack": ["Unity 6", "C#", "URP 2D", "Input System", "UI Toolkit", "NUnit"],
+  "ecosystem": {
+    "text": [
+      "Chain is one of MindAttic's Unity.Rea games: faithful Unity 6 resurrections of older prototypes, rebuilt with an engine-free tested Core, tuning as validated data and scenes composed in code, keeping the original's play and fixing only its bugs.",
+      "Its online mode, profiles and settings come from the shared MindAttic Unity kit."
+    ],
+    "related": [
+      { "name": "Unity.Multiplayer", "text": "Host, join and the lobby" },
+      { "name": "Unity.Shared", "text": "Profiles and settings" },
+      { "name": "MindAttic.Media.Capture", "text": "Screenshots of scripted runs" },
+      { "name": "Unity.Rea.Overworld", "text": "Another DirectX-era prototype, rebuilt in Unity" }
+    ]
+  },
+  "status": {
+    "stage": "Complete",
+    "headline": "Feature-complete port; confirming the Release build",
+    "text": "Every behaviour of the 2005 game is ported, fixed or recorded as a deliberate deviation, and a scripted run of the built player is asserted in tests. The last step is a deployed Windows Release player played end to end.",
+    "milestone": "A faithful, playable Windows Release build: fly, swing, grapple and throw, take hits, game over and the automatic reset."
+  },
+  "callToAction": "Pick up the mace"
+}

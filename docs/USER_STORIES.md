@@ -199,10 +199,10 @@ _Nothing recorded yet._
 | U.CHN-T118 | 2026-11-26 | feature | open | Unity.Rea.Chain: adopt (or confirm) the shared run menu over deploy-lib.ps1 Publish-Unity, run Redeploy, and confirm the Development (Debug) and Release Windows players land and start at R:\MindAttic\Apps\Unity.Rea.Chain\Debug and \Release; repoint anything in the repo still naming an old build path. Outcome: both players exist under R: and launch | — |
 | U.CHN-T119 | 2026-11-26 | chore | open | Delete the old C:\Apps\Unity.Rea.Chain player and the older C:\Apps\Unity.Chain player (no Unity.Chain repo exists; confirm it is this game first) now that R:\MindAttic\Apps\Unity.Rea.Chain runs from both Debug and Release. Outcome: both folders are gone | — |
 | U.CHN-T120 | 2026-11-27 | feature | open | Confirmed bugs fixed and a recorded Release play-through that matches the original | — |
-| U.CHN-T121 | 2026-11-27 | feature | open | Fix every confirmed bug without changing gameplay | — |
+| U.CHN-T121 | 2026-11-27 | feature | open | Every confirmed bug fixed without changing the original gameplay | — |
 | U.CHN-T122 | 2026-11-27 | feature | open | The deployed Release player played start to finish against RECONSTRUCTION | — |
-| U.CHN-T123 | 2026-11-27 | feature | open | Players deployed on R: and the owner sign-off | — |
-| U.CHN-T124 | 2026-11-27 | feature | open | Debug and Release players deploy to R:\MindAttic\Apps and launch | — |
+| U.CHN-T123 | 2026-11-27 | feature | open | Installed Windows players and the owner's sign-off | — |
+| U.CHN-T124 | 2026-11-27 | feature | open | Debug and Release Windows players install through the shared run menu and launch | — |
 | U.CHN-T125 | 2026-11-27 | feature | open | The owner plays the Release player end to end | — |
 | U.CHN-T126 | 2026-11-27 | chore | open | Play the Release player from R:\MindAttic\Apps\Unity.Rea.Chain\Release start to finish (fly, swing, grapple and throw enemies, take hits, game over and auto-reset) against docs/RECONSTRUCTION.md, record the run and its evidence in RECONSTRUCTION.md, and file a fix task under Port bug fixes for each gap | — |
 | U.CHN-T127 | 2026-11-27 | chore | open | OWNER ACTION, not for agents: play the Release player from R:\MindAttic\Apps\Unity.Rea.Chain\Release end to end (fly, swing, grapple and throw enemies, take hits, game over and auto-reset) and sign off the faithful-port milestone, or file what is wrong | — |

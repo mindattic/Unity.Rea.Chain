@@ -10,6 +10,7 @@ status: living
 > in the tree. `docs/RELEASE.md` says which part of this the current milestone delivers.
 
 ## 1. Product definition
+A **product** in `docs/ECOSYSTEM.md` (Games): a Unity.Rea faithful port; owner rule: fix bugs only, never change the gameplay.
 A faithful Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game* (itself a port of Philip Winston's 2000
 *Elastic Trail*): a mouse-steered angel swings a spiked mace on a spring chain against a homing flock. It is for the
 owner and friends who want the original back, with online play on the shared kit. The finished product is the
@@ -100,7 +101,7 @@ and its legacy story (named in brackets) is marked done in USER_STORIES.md.
 ### E5. Faithful port — U.CHN-T120 — MS-58
 Confirmed bugs fixed and a recorded Release play-through that matches the original.
 
-#### F5.1 Port bug fixes — U.CHN-T121 — MS-58
+#### F5.1 Faithful play without bugs — U.CHN-T121 — MS-58
 - **S5.1.1 Confirmed bugs fixed** — U.CHN-T115 — MS-58. As a player, every confirmed bug against RECONSTRUCTION is
   fixed without changing gameplay. Acceptance: each fix names its RECONSTRUCTION row and a build passes.
 
@@ -112,7 +113,7 @@ Confirmed bugs fixed and a recorded Release play-through that matches the origin
 ### E6. Windows release — U.CHN-T123 — MS-58
 Players deployed on R:, the old C:\Apps players removed, and the owner's sign-off; the polish-and-release epic.
 
-#### F6.1 Players on R: — U.CHN-T124 — MS-58
+#### F6.1 Installed Windows players — U.CHN-T124 — MS-58
 - **S6.1.1 Debug and Release players deployed** — U.CHN-T118 — MS-58. Acceptance: `run.ps1 -Redeploy` puts both
   players under `R:\MindAttic\Apps\Unity.Rea.Chain` and both launch.
 - **S6.1.2 Old players removed** — U.CHN-T119 — MS-58 (requires U.CHN-T118). Acceptance: `C:\Apps\Unity.Rea.Chain`
@@ -128,6 +129,7 @@ Players deployed on R:, the old C:\Apps players removed, and the owner's sign-of
 - Volumes, mutes and name live in the Unity.Shared profile; no secrets in the repo.
 
 ## 6. Interfaces and dependencies
+- Platform repos used, by concern (`docs/ECOSYSTEM.md` §2.1): engine kits: Unity.Shared (profiles, settings, headless mode) and Unity.Multiplayer (online host and join); shipping: the shared run menu. Installed players require Unity.Shared's stable package (MAU-T25); online play requires Unity.Multiplayer release 3 (UM-T98).
 - Uses Unity.Multiplayer (online host and join), Unity.Shared (profiles, launcher), MindAttic Components (UI),
   MindAttic.Media.Capture (screens), the shared run menu in MindAttic.Agency's deploy-lib.
 - Source of truth: the original VB.NET Chain Game, recorded in RECONSTRUCTION.md and chain-physics.md. Nothing
@@ -141,3 +143,4 @@ Players deployed on R:, the old C:\Apps players removed, and the owner's sign-of
 | Date | Change to scope | Ticket |
 |---|---|---|
 | 2026-11-30 | Specification written from README, BIBLE, RECONSTRUCTION, the code and the ticket history; 40 built legacy stories filed as closed tickets | MAT-T379 |
+| 2026-11-30 | MAT-T462 source-to-sea pass: 2 renamed (renamed to capabilities (features named for an install path or an activity), summaries stripped of paths, scripts and class names), 0 buckets dissolved, 4 requires added (1 cross-repo to the Unity platform kits), 0 platform re-points (the game already uses the owner kits; links make the order explicit) | MAT-T473 |

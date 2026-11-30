@@ -31,9 +31,8 @@ A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game* (itself a port of 
 | 800 | U.CHN-T123 Windows release | Players deployed on R:, owner sign-off | U.CHN-T124 Players on R: (890), U.CHN-T125 Owner sign-off (880) |
 
 ## 5. Out of scope (not before this milestone)
-- Any change or improvement to gameplay, controls feel or content: the owner rule is resurrect the original faithfully and fix bugs only.
-- Data-option spikes (day cycle, arena fit, hang-back, chain wall bounce): they stay data options, off by default, no further work.
-- Mobile, console or store builds.
+Nothing is merely deferred: MS-58 is the finished product (`docs/SPEC.md` §7). The permanent exclusions (any gameplay
+change, the data-option spikes, mobile, console and store builds) are on the spec's **Never in the product** list, §2.2.
 
 ## 6. Current verified state
 - Every row of RECONSTRUCTION is **ported**; nothing missing or partial, and a capture-enabled scripted play-through covers the whole path (docs/demo).
@@ -43,3 +42,5 @@ A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game* (itself a port of 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 7/9 voters answered, all Approve; no dissent (the rest had no provider key).
 - Triage: 3 open -> done 0, duplicate 0, wont-do 0, kept 3 (U.CHN-T115 bughunt reworded to a bounded task); new tasks 2 (Release play-through, owner sign-off).
+- 2026-11-30 — MAT-T360 consolidation: 11 open → done 0, superseded 0, wont-do 0, kept 11; spec: built 40, active 6,
+  next milestones 0 stories (MS-58 is the finished product). The complete product is in `docs/SPEC.md` (MAT-T379).

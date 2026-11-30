@@ -11,6 +11,10 @@ enemies. A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game*, which wa
 
 There is no public build. Build it from source with the steps below; `docs/demo` holds screenshots and a clip of a scripted run of the built player.
 
+## Scope
+
+The complete product, every epic, feature and story built or still to build, is written down in [SPEC.md](SPEC.md), mirrored one to one in the ticket tree. The current finish line is [RELEASE.md](RELEASE.md): milestone MS-58, the faithful playable port, which is also the finished product.
+
 ## The game
 
 Move the mouse and the angel flies; behind it hangs a chain ending in a mace, simulated link by link as springs

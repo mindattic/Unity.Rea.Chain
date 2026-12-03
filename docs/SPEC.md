@@ -21,7 +21,7 @@ signed off. Owner rule: resurrect the original faithfully, fix bugs only, never 
 ### 2.1 In the product
 - Every behaviour, key, screen, script command and asset of the original (RECONSTRUCTION.md: every row ported).
 - Online host and join on the Unity.Multiplayer kit, with local play unchanged.
-- The MindAttic Unity rebuild standard and Development and Release Windows players on `R:\MindAttic\Apps\Unity.Rea.Chain`.
+- The MindAttic Unity rebuild standard and a Release Windows player at `<Release folder>\Unity.Rea.Chain` (Run Debug opens the project in the Unity Editor).
 ### 2.2 Never in the product
 - Any change or improvement to gameplay, controls feel or content: the owner rule is resurrect the original
   faithfully and fix bugs only.
@@ -111,13 +111,13 @@ Confirmed bugs fixed and a recorded Release play-through that matches the origin
   fix task per gap. Acceptance: RECONSTRUCTION records the run and no open gap.
 
 ### E6. Windows release — U.CHN-T123 — MS-58
-Players deployed on R:, the old C:\Apps players removed, and the owner's sign-off; the polish-and-release epic.
+Release player deployed, the old C:\Apps players removed, and the owner's sign-off; the polish-and-release epic.
 
 #### F6.1 Installed Windows players — U.CHN-T124 — MS-58
-- **S6.1.1 Debug and Release players deployed** — U.CHN-T118 — MS-58. Acceptance: `run.ps1 -Redeploy` puts both
-  players under `R:\MindAttic\Apps\Unity.Rea.Chain` and both launch.
+- **S6.1.1 Release player deployed** — U.CHN-T118 — MS-58. Acceptance: `run.ps1 -Redeploy` puts the
+  Release player at `<Release folder>\Unity.Rea.Chain` and it launches.
 - **S6.1.2 Old players removed** — U.CHN-T119 — MS-58 (requires U.CHN-T118). Acceptance: `C:\Apps\Unity.Rea.Chain`
-  and `C:\Apps\Unity.Chain` are gone once the R: players run.
+  and `C:\Apps\Unity.Chain` are gone once the Release player runs.
 
 #### F6.2 Owner sign-off — U.CHN-T125 — MS-58
 - **S6.2.1 Owner plays the Release player** — U.CHN-T127 — MS-58. OWNER ACTION: play it end to end. Acceptance: the

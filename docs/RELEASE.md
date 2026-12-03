@@ -13,22 +13,22 @@ A Unity 6 rebuild of the 2005 VB.NET / DirectX 9 *Chain Game* (itself a port of 
 
 ## 2. The milestone: Unity.Rea.Chain faithful port {#milestone}
 - **Milestone:** MS-58, "Unity.Rea.Chain faithful playable port"
-- **Published means:** Development and Release Windows players at `R:\MindAttic\Apps\Unity.Rea.Chain\{Debug,Release}`
+- **Published means:** one Release Windows player at `<Release folder>\Unity.Rea.Chain\`
   (internal; not on a store).
 - **The natural stopping point:** the port is already built; this milestone confirms it as a deployed, playable,
   bug-fixed Release player that plays as the original did, then stops. Owner rule: resurrect the original
   faithfully, fix bugs only, never change the gameplay.
 
 ## 3. Done when (acceptance checks)
-1. build — `run.ps1 -Redeploy` builds both Windows players clean on main.
-2. exists — `R:\MindAttic\Apps\Unity.Rea.Chain\Release` holds a player that launches.
+1. build — `run.ps1 -Redeploy` (or /release) builds the Release Windows player clean on main.
+2. exists — `<Release folder>\Unity.Rea.Chain` holds a player that launches.
 3. signoff — the owner plays the Release player end to end: fly, swing, grapple and throw enemies, take hits, game over and auto-reset.
 
 ## 4. Epics, in priority order
 | Priority | Epic (ticket) | What it delivers | Features |
 |---|---|---|---|
 | 900 | U.CHN-T120 Faithful port | Confirmed bugs fixed, a recorded Release play-through | U.CHN-T121 Port bug fixes (990), U.CHN-T122 Release play-through (980) |
-| 800 | U.CHN-T123 Windows release | Players deployed on R:, owner sign-off | U.CHN-T124 Players on R: (890), U.CHN-T125 Owner sign-off (880) |
+| 800 | U.CHN-T123 Windows release | Release player deployed, owner sign-off | U.CHN-T124 Release player deployed (890), U.CHN-T125 Owner sign-off (880) |
 
 ## 5. Out of scope (not before this milestone)
 Nothing is merely deferred: MS-58 is the finished product (`docs/SPEC.md` §7). The permanent exclusions (any gameplay
@@ -37,7 +37,7 @@ change, the data-option spikes, mobile, console and store builds) are on the spe
 ## 6. Current verified state
 - Every row of RECONSTRUCTION is **ported**; nothing missing or partial, and a capture-enabled scripted play-through covers the whole path (docs/demo).
 - Exhaustive bughunt U.CHN-T111 landed (a63fae1, 4c9498f).
-- The shared run menu deploys to R: (da7336d, MAT-T311); nothing is under R:\MindAttic\Apps yet, and the old C:\Apps\Unity.Chain and C:\Apps\Unity.Rea.Chain players still exist.
+- The shared run menu deploys one flat Release player to `<Release folder>\Unity.Rea.Chain` (da7336d, MAT-T311; Release-only since MAT-T550); it has not been redeployed there yet. The old C:\Apps\Unity.Chain and C:\Apps\Unity.Rea.Chain players are gone.
 
 ## 7. Decision record
 - 2026-11-27 — charter drafted from README/BIBLE/RECONSTRUCTION/tickets; Legion vote: Approve, plurality quorum reached, 7/9 voters answered, all Approve; no dissent (the rest had no provider key).

@@ -21,6 +21,24 @@ namespace MindAttic.Chain
 
         /// <summary>An enemy killed by the mace (death_1..4).</summary>
         EnemyDeath,
+
+        /// <summary>An enemy touched the angel and cost HP (procedural, <see cref="SfxSynth"/>).</summary>
+        AngelHurt,
+
+        /// <summary>The angel collected a heart (procedural).</summary>
+        HeartPickup,
+
+        /// <summary>HP ran out (procedural); played once however many seats there are.</summary>
+        GameOver,
+
+        /// <summary>The game was paused (procedural).</summary>
+        Paused,
+
+        /// <summary>The game was resumed (procedural).</summary>
+        Resumed,
+
+        /// <summary>The world started over (procedural); played once however many seats there are.</summary>
+        RoundStart,
     }
 
     /// <summary>
@@ -53,6 +71,14 @@ namespace MindAttic.Chain
         [SerializeField] private AudioClip[] catchClips = Array.Empty<AudioClip>();
         [SerializeField] private AudioClip[] throwClips = Array.Empty<AudioClip>();
 
+        [Header("Game (left empty, SfxSynth's clip is used)")]
+        [SerializeField] private AudioClip[] hurtClips = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] heartClips = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] gameOverClips = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] pauseClips = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] resumeClips = Array.Empty<AudioClip>();
+        [SerializeField] private AudioClip[] roundStartClips = Array.Empty<AudioClip>();
+
         // audio.json's swing figures, read on first use; the properties override them at run time. maceIndex is used
         // only when the chain has no MaceController. The volume and mute are the player profile's (PlayerProfile).
         private bool _tuned;
@@ -71,6 +97,9 @@ namespace MindAttic.Chain
         private bool _hasAnchor;
         private ChainSimulation _measured;
         private GameSession _subscribed;
+
+        // The last session-wide event played: every seat's ChainAudio hears it, only the first plays it.
+        private static GameEvent _lastShared;
 
         /// <summary>Raised for every sound played (also when its clip set is empty or muted), with the chosen clip (may be null) and volume.</summary>
         public event Action<ChainSound, AudioClip, float> Played;
@@ -211,6 +240,12 @@ namespace MindAttic.Chain
                 case ChainSound.GrappleCatch: return catchClips;
                 case ChainSound.GrappleThrow: return throwClips;
                 case ChainSound.EnemyDeath: return deathClips;
+                case ChainSound.AngelHurt: return hurtClips;
+                case ChainSound.HeartPickup: return heartClips;
+                case ChainSound.GameOver: return gameOverClips;
+                case ChainSound.Paused: return pauseClips;
+                case ChainSound.Resumed: return resumeClips;
+                case ChainSound.RoundStart: return roundStartClips;
                 default: throw new ArgumentOutOfRangeException(nameof(sound), sound, null);
             }
         }
@@ -225,6 +260,12 @@ namespace MindAttic.Chain
                 case ChainSound.GrappleCatch: catchClips = clips; break;
                 case ChainSound.GrappleThrow: throwClips = clips; break;
                 case ChainSound.EnemyDeath: deathClips = clips; break;
+                case ChainSound.AngelHurt: hurtClips = clips; break;
+                case ChainSound.HeartPickup: heartClips = clips; break;
+                case ChainSound.GameOver: gameOverClips = clips; break;
+                case ChainSound.Paused: pauseClips = clips; break;
+                case ChainSound.Resumed: resumeClips = clips; break;
+                case ChainSound.RoundStart: roundStartClips = clips; break;
                 default: throw new ArgumentOutOfRangeException(nameof(sound), sound, null);
             }
         }
@@ -337,7 +378,39 @@ namespace MindAttic.Chain
                 case Thrown thrown when thrown.Player == player && ThrowSound:
                     Play(ChainSound.GrappleThrow, SpeedVolume(thrown.Velocity.Magnitude));
                     break;
+
+                case AngelHurt hurt when hurt.Player == player:
+                    Play(ChainSound.AngelHurt, 0.8f);
+                    break;
+
+                case AngelHealed healed when healed.Player == player:
+                    Play(ChainSound.HeartPickup, 0.7f);
+                    break;
+
+                case PauseChanged pause when Shared(pause):
+                    Play(pause.Paused ? ChainSound.Paused : ChainSound.Resumed, 0.5f);
+                    break;
+
+                case GameOver over when Shared(over):
+                    Play(ChainSound.GameOver, 0.8f);
+                    break;
+
+                case WorldReset reset when Shared(reset):
+                    Play(ChainSound.RoundStart, 0.6f);
+                    break;
             }
+        }
+
+        /// <summary>Whether this is the first seat to hear <paramref name="gameEvent"/>, an event of the whole session.</summary>
+        private static bool Shared(GameEvent gameEvent)
+        {
+            if (ReferenceEquals(_lastShared, gameEvent))
+            {
+                return false;
+            }
+
+            _lastShared = gameEvent;
+            return true;
         }
 
         private void Subscribe()
@@ -386,6 +459,18 @@ namespace MindAttic.Chain
                     sfxSource = gameObject.AddComponent<AudioSource>();
                     sfxSource.playOnAwake = false;
                     sfxSource.spatialBlend = 0f;
+                }
+            }
+
+            if (Application.isPlaying)
+            {
+                foreach (ChainSound sound in Enum.GetValues(typeof(ChainSound)))
+                {
+                    var builtIn = GetClips(sound).Length == 0 ? SfxSynth.For(sound) : null;
+                    if (builtIn != null)
+                    {
+                        SetClips(sound, new[] { builtIn });
+                    }
                 }
             }
         }

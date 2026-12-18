@@ -30,12 +30,14 @@
                                                  is taken by PowerShell itself; put it in DebugArgs instead)
     .\run.ps1 -RunRelease                       Run: the installed copy, no build
     .\run.ps1 -Redeploy -RunRelease             Deploy & Run
+    .\run.ps1 -RunTour                          Tour: the installed copy playing itself
     .\run.ps1 -Redeploy -DryRun  print what would be built and launched, do nothing
 #>
 param(
     [switch]$Redeploy,
     [switch]$RunDebug,
     [switch]$RunRelease,
+    [switch]$RunTour,
     [switch]$DryRun,
     [Parameter(ValueFromRemainingArguments = $true)][string[]]$AppArgs = @()
 )
@@ -46,6 +48,7 @@ $Override = @{
     Exe       = 'Unity.Rea.Chain.exe'
     DebugArgs = @()                             # the player's only flag, -demo, is a scripted capture run, not a dev mode
     Plan      = @{ Kind = 'unity'; Project = $PSScriptRoot }
+    Tour      = @('--tour')
     # Main.unity and the project settings are generated (tools\build.ps1's first two steps); regenerate them once per
     # Redeploy, before the first config builds.
     PreBuild  = {
@@ -80,5 +83,5 @@ function Find-DeployLib {
 }
 
 . (Find-DeployLib)
-Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -DryRun:$DryRun `
+Invoke-AppRun -Repo $PSScriptRoot -Redeploy:$Redeploy -RunDebug:$RunDebug -RunRelease:$RunRelease -RunTour:$RunTour -DryRun:$DryRun `
     -AppArgs $AppArgs -Override $Override

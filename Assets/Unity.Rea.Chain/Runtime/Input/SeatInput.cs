@@ -1,3 +1,4 @@
+using System;
 using MindAttic.Chain.Core;
 using UnityEngine;
 
@@ -74,6 +75,16 @@ namespace MindAttic.Chain
                 return _steering;
             }
         }
+
+        /// <summary>
+        /// While set, this seat plays itself: each frame's input comes from here (given the frame's real length, which runs on while paused) and goes
+        /// through <see cref="Dispatch"/> like a player's. Any real input clears it and hands the seat back
+        /// (<see cref="AutopilotEnded"/>); an Escape that does so ends the autopilot instead of quitting.
+        /// </summary>
+        public Func<float, Frame> Autopilot { get; set; }
+
+        /// <summary>Raised when real input took the seat back from the <see cref="Autopilot"/>.</summary>
+        public event Action AutopilotEnded;
 
         /// <summary>Whether the gamepad stick steers (Input.vb's bJoystick; J toggles it).</summary>
         public bool JoystickEnabled => Steering.JoystickEnabled;
@@ -268,6 +279,33 @@ namespace MindAttic.Chain
             _controls = null;
         }
 
-        private void Update() => Dispatch(Read(), Time.deltaTime, Mathf.Min(Time.unscaledDeltaTime, Time.maximumDeltaTime));
+        /// <summary>Whether <paramref name="frame"/> holds anything a player did: a key, the button, the mouse moved or the stick pushed.</summary>
+        public static bool HasRealInput(Frame frame) =>
+            frame.MouseDelta.sqrMagnitude > 4f || frame.Stick.sqrMagnitude > 0.25f || frame.GrappleHeld ||
+            frame.ChainShorter || frame.ChainLonger || frame.ToggleFollow || frame.SkinLinks || frame.ToggleMaceMode ||
+            frame.Pause || frame.Quit || frame.Reset || frame.ToggleJoystick ||
+            frame.ResistanceUp || frame.ResistanceDown || frame.GravityDown || frame.GravityUp ||
+            frame.SpringUp || frame.SpringDown || frame.GameSpeedDown || frame.GameSpeedUp;
+
+        private void Update()
+        {
+            var frame = Read();
+            var realDeltaTime = Mathf.Min(Time.unscaledDeltaTime, Time.maximumDeltaTime);
+            if (Autopilot != null)
+            {
+                if (HasRealInput(frame))
+                {
+                    Autopilot = null;
+                    frame.Quit = false;
+                    AutopilotEnded?.Invoke();
+                }
+                else
+                {
+                    frame = Autopilot(realDeltaTime);
+                }
+            }
+
+            Dispatch(frame, Time.deltaTime, realDeltaTime);
+        }
     }
 }

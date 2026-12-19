@@ -59,7 +59,7 @@ namespace MindAttic.Chain
         /// Seconds between hurts while the tour flies (the game's own hurt delay is 0.25 s), so a lap usually lasts the
         /// whole loop. Only the tour's session gets it, and handing the seat back restores the game's own delay.
         /// </summary>
-        public float TourHurtDelay = 6f;
+        public float TourHurtDelay = 8f;
 
         private GameSession _session;
         private AngelController _angel;

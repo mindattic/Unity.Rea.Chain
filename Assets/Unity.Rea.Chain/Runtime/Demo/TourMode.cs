@@ -45,18 +45,36 @@ namespace MindAttic.Chain
         public float LoopSeconds = 180f;
         public float GrappleEvery = 18f;
         public float GrappleHold = 1.2f;
-        public float HeartBelowHp = 0.7f;
+        public float HeartBelowHp = 0.85f;
         public float FlySpeed = 9f;
-        public float OrbitSpeed = 3f;
+        public float OrbitSpeed = 5f;
+        public float WhirlRadius = 0.7f;
+        public float StandOffReach = 0.9f;
+        public float MinStandOff = 1.5f;
+        public float DodgeRadius = 1.4f;
+        public float DodgeStrength = 2f;
+        public float EdgeMargin = 1.5f;
+
+        /// <summary>
+        /// Seconds between hurts while the tour flies (the game's own hurt delay is 0.25 s), so a lap usually lasts the
+        /// whole loop. Only the tour's session gets it, and handing the seat back restores the game's own delay.
+        /// </summary>
+        public float TourHurtDelay = 6f;
 
         private GameSession _session;
         private AngelController _angel;
         private SeatInput _seat;
         private GameHud _hud;
+        private GameState _guarded;
+        private float _hurtDelay;
         private bool _hidZones;
         private bool _hidFps;
         private float _time;
         private float _orbitAngle;
+        private int _lap = 1;
+        private int _lastHp = -1;
+        private int _hurts;
+        private bool _diedThisLap;
 
         private void Update()
         {
@@ -75,6 +93,7 @@ namespace MindAttic.Chain
             }
 
             _hud = FindAnyObjectByType<GameHud>();
+            Guard();
             _seat.Autopilot = Next;
             _seat.AutopilotEnded += OnHandedBack;
         }
@@ -99,10 +118,34 @@ namespace MindAttic.Chain
             }
         }
 
+        /// <summary>Gives the session the tour's <see cref="TourHurtDelay"/>, handing a replaced one its own back.</summary>
+        private void Guard()
+        {
+            var state = _session.State;
+            if (state == _guarded)
+            {
+                return;
+            }
+
+            if (_guarded != null)
+            {
+                _guarded.Config.HurtDelay = _hurtDelay;
+            }
+
+            _guarded = state;
+            _hurtDelay = state.Config.HurtDelay;
+            state.Config.HurtDelay = Mathf.Max(_hurtDelay, TourHurtDelay);
+        }
+
         private void OnHandedBack() => Destroy(gameObject);
 
         private void OnDestroy()
         {
+            if (_guarded != null)
+            {
+                _guarded.Config.HurtDelay = _hurtDelay;
+            }
+
             if (_hud != null)
             {
                 if (_hidZones && !_hud.Options.Zones)
@@ -136,10 +179,22 @@ namespace MindAttic.Chain
 
             if (Cue(before, LoopSeconds))
             {
+                if (!_diedThisLap)
+                {
+                    Debug.Log($"[Unity.Rea.Chain] Tour lap {_lap} survived {LoopSeconds:0}s, hp {_session.State.Hp}/{_session.State.MaxHp}, hurt {_hurts} times");
+                }
+
                 frame.Reset = true;
                 _time = 0f;
+                _lap++;
+                _hurts = 0;
+                _lastHp = -1;
+                _diedThisLap = false;
                 return frame;
             }
+
+            Guard();
+            LogLap();
 
             frame.ChainLonger = Cue(before, 40f) || Cue(before, 42f);
             frame.ToggleMaceMode = Cue(before, 60f) || Cue(before, 100f);
@@ -159,48 +214,131 @@ namespace MindAttic.Chain
             return frame;
         }
 
+        private void LogLap()
+        {
+            var state = _session.State;
+            if (_lastHp >= 0 && state.Hp < _lastHp)
+            {
+                _hurts++;
+            }
+
+            _lastHp = state.Hp;
+            if (state.IsGameOver && !_diedThisLap)
+            {
+                _diedThisLap = true;
+                Debug.Log($"[Unity.Rea.Chain] Tour lap {_lap} died at {_time:0.0}s, hurt {_hurts} times");
+            }
+        }
+
         private bool Cue(float before, float at) => before < at && _time >= at;
 
         private Vector2 Target(GameState state, float deltaTime)
         {
             var world = _session.World;
+            var angel = _angel.Flight != null ? _angel.Flight.Position.ToUnity() : _angel.HandSocket;
+            var arena = (world.Arena ?? GameWorld.DefaultArena).ToUnity();
+            var target = angel;
+            var seeking = false;
             if (state.Hp < state.MaxHp * HeartBelowHp)
             {
                 foreach (var heart in world.Hearts)
                 {
                     if (!heart.PickedUp)
                     {
-                        return PlaythroughActions.HeartTeleportTarget(heart).ToUnity();
+                        target = PlaythroughActions.HeartTeleportTarget(heart).ToUnity();
+                        seeking = true;
+                        break;
                     }
                 }
             }
 
-            var hand = _angel.HandSocket;
-            var center = Vector2.zero;
+            if (!seeking)
+            {
+                target = Whirl(world, angel, arena, deltaTime);
+            }
+
+            return Inset(arena, target + Dodge(world, angel));
+        }
+
+        /// <summary>
+        /// Stands off the nearest enemy by about the chain's reach and circles a small loop there, so the mace swings
+        /// round at the end of the chain and through the enemy while the angel itself stays out of reach.
+        /// </summary>
+        private Vector2 Whirl(GameWorld world, Vector2 angel, Rect arena, float deltaTime)
+        {
             var nearest = float.MaxValue;
+            Vector2? enemyAt = null;
             foreach (var enemy in world.Enemies)
             {
-                if (!enemy.IsAlive || !enemy.InWorld)
+                if (!enemy.CanBeHit)
                 {
                     continue;
                 }
 
                 var position = enemy.Position.ToUnity();
-                var distance = (position - hand).sqrMagnitude;
+                var distance = (position - angel).sqrMagnitude;
                 if (distance < nearest)
                 {
                     nearest = distance;
-                    center = position;
+                    enemyAt = position;
                 }
             }
 
+            var hand = _angel.HandSocket;
             var chain = _angel.Chain;
             var mace = chain != null ? chain.GetComponent<MaceController>() : null;
             var reach = mace != null ? (chain.GetLinkPosition(mace.MaceIndex) - hand).magnitude : 2f;
             _orbitAngle += OrbitSpeed * deltaTime;
-            var radius = Mathf.Clamp(reach * 0.6f, 0.8f, 3f);
-            return center + new Vector2(Mathf.Cos(_orbitAngle), Mathf.Sin(_orbitAngle)) * radius;
+            var loop = new Vector2(Mathf.Cos(_orbitAngle), Mathf.Sin(_orbitAngle)) * WhirlRadius;
+            if (enemyAt == null)
+            {
+                return (Vector2)arena.center + loop;
+            }
+
+            var away = angel - enemyAt.Value;
+            if (away.sqrMagnitude < 0.0001f)
+            {
+                away = (Vector2)arena.center - enemyAt.Value;
+            }
+
+            var toCenter = (Vector2)arena.center - angel;
+            var edge = Mathf.Clamp01(1f - EdgeDistance(arena, angel) / EdgeMargin);
+            var direction = (away.normalized + toCenter.normalized * edge * 2f).normalized;
+            var standOff = Mathf.Clamp(reach * StandOffReach, MinStandOff, 4f);
+            return enemyAt.Value + direction * standOff + loop;
         }
+
+        /// <summary>A push away from every enemy closer than <see cref="DodgeRadius"/>, stronger the closer it is.</summary>
+        private Vector2 Dodge(GameWorld world, Vector2 angel)
+        {
+            var push = Vector2.zero;
+            foreach (var enemy in world.Enemies)
+            {
+                if (!enemy.IsAlive || !enemy.InWorld || enemy.State == EnemyState.Grabbed)
+                {
+                    continue;
+                }
+
+                var offset = angel - enemy.Position.ToUnity();
+                var reach = DodgeRadius + enemy.Radius;
+                var distance = offset.magnitude;
+                if (distance < reach)
+                {
+                    var direction = distance > 0.0001f ? offset / distance : Vector2.up;
+                    push += direction * (reach - distance) * DodgeStrength;
+                }
+            }
+
+            return push;
+        }
+
+        private Vector2 Inset(Rect arena, Vector2 point) =>
+            new Vector2(
+                Mathf.Clamp(point.x, arena.xMin + EdgeMargin * 0.5f, arena.xMax - EdgeMargin * 0.5f),
+                Mathf.Clamp(point.y, arena.yMin + EdgeMargin * 0.5f, arena.yMax - EdgeMargin * 0.5f));
+
+        private static float EdgeDistance(Rect arena, Vector2 point) =>
+            Mathf.Min(Mathf.Min(point.x - arena.xMin, arena.xMax - point.x), Mathf.Min(point.y - arena.yMin, arena.yMax - point.y));
 
         /// <summary>The mouse delta that moves the angel toward <paramref name="target"/> at <see cref="FlySpeed"/>.</summary>
         private Vector2 Steer(Vector2 target, float deltaTime)

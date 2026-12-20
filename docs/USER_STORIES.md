@@ -278,4 +278,4 @@ _Nothing recorded yet._
 | U.CHN-T197 | 2026-12-18 | chore | closed | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | children done |
 | U.CHN-T198 | 2026-12-18 | fix | open | Raise TourMode.TourHurtDelay from 6 s to 8 s so tour laps reliably last the 3-minute loop (lap 2 ended on 1/30 HP at 6 s); rebuild and release. | — |
 | U.CHN-T199 | 2026-12-18 | chore | open | Where a non-epic ticket filed without a parent is seated and flagged, so none enters the plan unseated; move its children to where they really belong | — |
-| U.CHN-T200 | 2026-12-20 | fix | open | ProjectSettingsBuilder (run by every tools/build.ps1) still set battle.png as the Standalone icon, so each build undid U.CHN-T192's Assets/icon-1024.png; point it at icon-1024.png | — |
+| U.CHN-T200 | 2026-12-20 | fix | closed | ProjectSettingsBuilder (run by every tools/build.ps1) still set battle.png as the Standalone icon, so each build undid U.CHN-T192's Assets/icon-1024.png; point it at icon-1024.png | de42dd1 |

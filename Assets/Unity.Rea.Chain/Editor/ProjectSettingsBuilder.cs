@@ -15,7 +15,8 @@ namespace MindAttic.Chain.EditorTools
     /// </summary>
     public static class ProjectSettingsBuilder
     {
-        private const string IconPath = "Assets/Unity.Rea.Chain/Art/Icon/battle.png";
+        // U.CHN-T192/T200: the shared make-app-icon.ps1 icon, not the original battle.png, or every build undoes it.
+        private const string IconPath = "Assets/icon-1024.png";
 
         // The original's and the port's own: https://github.com's reverse-DNS-style identifier for a product
         // named "Unity.Rea.Chain" by "MindAttic" (UnityRonin, the closest sibling to set one, follows the same
@@ -86,7 +87,7 @@ namespace MindAttic.Chain.EditorTools
                 return;
             }
 
-            // battle.ico (RECONSTRUCTION.md 3.10: "window icon") is a pixel-art icon with a hard alpha mask;
+            // The icon (once battle.ico, RECONSTRUCTION.md 3.10: "window icon") has a hard alpha mask;
             // keep it crisp and readable so Unity can bake it into the player's icon resource.
             if (importer.textureType != TextureImporterType.Default ||
                 !importer.isReadable ||

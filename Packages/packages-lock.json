@@ -8,6 +8,14 @@
         "com.unity.ugui": "2.0.0"
       }
     },
+    "com.mindattic.media.capture": {
+      "version": "file:../../MindAttic.Media.Capture/unity/com.mindattic.media.capture",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.unity.nuget.newtonsoft-json": "3.2.1"
+      }
+    },
     "com.mindattic.unity.multiplayer": {
       "version": "file:../../Unity.Multiplayer/unity/com.mindattic.unity.multiplayer",
       "depth": 0,
